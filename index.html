@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>إلى أميرتي رحمة 🌙💖</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&family=Amiri:wght@700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --pink-dark: #f06292;
+            --mauve: #ce93d8;
+            --deep-purple: #6a1b9a;
+        }
+
+        body, html {
+            margin: 0; padding: 0;
+            font-family: 'Cairo', sans-serif;
+            background: linear-gradient(135deg, #ffdae9, #ce93d8);
+            min-height: 100vh;
+            display: flex; justify-content: center; align-items: center;
+            overflow-x: hidden;
+        }
+
+        /* تأثير سقوط القلوب والنجوم الأصلي */
+        .falling-element {
+            position: fixed; top: -10%; z-index: 9999;
+            user-select: none; pointer-events: none;
+            animation: fall linear forwards;
+        }
+        @keyframes fall { to { transform: translateY(110vh); } }
+
+        /* شاشة القفل */
+        #login-screen {
+            background: rgba(255, 255, 255, 0.9);
+            padding: 2.5rem; border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            text-align: center; z-index: 1000;
+            width: 90%; max-width: 400px;
+        }
+
+        input { padding: 12px; border: 2px solid var(--mauve); border-radius: 10px; text-align: center; font-size: 1.2rem; width: 80%; margin-bottom: 15px; }
+        button { background: var(--pink-dark); color: white; border: none; padding: 12px 30px; border-radius: 10px; cursor: pointer; font-weight: bold; }
+
+        /* المحتوى الأساسي */
+        #main-content { display: none; width: 100%; max-width: 600px; text-align: center; padding: 20px; z-index: 10; }
+        .container { background: rgba(255, 255, 255, 0.75); backdrop-filter: blur(10px); border-radius: 30px; padding: 25px; border: 3px solid white; }
+        .photo-frame { width: 100%; border-radius: 20px; margin: 15px 0; border: 5px solid white; }
+        video { width: 100%; border-radius: 20px; margin: 15px 0; }
+        .message-box { background: white; padding: 20px; border-radius: 20px; color: var(--deep-purple); line-height: 1.8; font-size: 1.15rem; margin: 20px 0; border-right: 6px solid var(--pink-dark); }
+        
+        .magic-btn { background: linear-gradient(to right, #6a1b9a, #f06292); border-radius: 50px; margin-top: 20px; padding: 15px 40px; font-size: 1.3rem; color: white; border: none; cursor: pointer; }
+
+        /* شاشة الفضاء والنجوم الذكية */
+        #space-overlay {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: #050505; z-index: 10000; display: none;
+        }
+        #space-canvas { width: 100%; height: 100%; }
+        .back-btn { position: absolute; bottom: 30px; left: 50%; transform: translateX(-50%); z-index: 10001; background: rgba(255,255,255,0.1); color: white; border: 1px solid white; padding: 10px 20px; border-radius: 20px; cursor: pointer; }
+    </style>
+</head>
+<body>
+
+    <div id="login-screen">
+        <h2 style="color: var(--pink-dark);">كل سنة وانتي طيبة يا رحموتي 🌙</h2>
+        <input type="password" id="pass" placeholder="Password?">
+        <br>
+        <button onclick="checkPass()">افتحي الهدية ✨</button>
+    </div>
+
+    <div id="main-content">
+        <div class="container">
+            <h1 style="color: var(--pink-dark); font-family: 'Amiri', serif;">رمضان كريم يا أغلى رحمة 🌙❤️</h1>
+            <img src="https://files.catbox.moe/1fzfzx.jpg" class="photo-frame">
+            <div class="message-box">
+                قبل اييي كلام انتي عوضي🌝واجمل ما رائيت عيني🥹واجمل سنين قدااام🥺❤️مين يشوفك وميصليش علي النبي يا سيبه مكان فقلبي❤️حلوتك بتزيد يوماتي😍😊بشكل روتيني وان جيت انا قلت وحشتيني تعرفي علي طول ان ف حكاوي جويا🫣🫶يا اجمل سنين عمري واحن حاجه معايه🌝يا اجمل حكايه🙃وبدايه انتي وردتي ودنيتي كنتي الامان🥺سبب ف اني محلوووو وسايب الدنيا ورايا 😊واحد طايش حب واصبح🫣🥹جوه قلبك عايش🥹😚
+            </div>
+            <img src="https://files.catbox.moe/x17moo.jpg" class="photo-frame">
+            <video id="myVideo" controls><source src="https://files.catbox.moe/qglbd3.mp4" type="video/mp4"></video>
+            
+            <button class="magic-btn" onclick="startMagic()">دوسي هنا</button>
+            <p style="margin-top: 20px; font-weight: bold; color: var(--pink-dark);">من زياد إلى رحمة 💍❤️</p>
+        </div>
+    </div>
+
+    <div id="space-overlay">
+        <canvas id="space-canvas"></canvas>
+        <button class="back-btn" onclick="stopMagic()">ارجعي تاني ❤️</button>
+    </div>
+
+    <audio id="bg-audio" loop>
+        <source src="https://green-anita-6.tiiny.site/انتي_غير_وحنينه_😍🫶🏻-_بدون_موسيقي_لحياه_افضل🔇_حساب_للمستمعين_بدون_موسيقى🤎_ياسمين_يجدعععععععع💗_تصميم_فديوهات🎤🎬_fypシ.mp3" type="audio/mpeg">
+    </audio>
+
+    <script>
+        const audio = document.getElementById('bg-audio');
+        const video = document.getElementById('myVideo');
+
+        function checkPass() {
+            if(document.getElementById('pass').value === "2008") {
+                document.getElementById('login-screen').style.display = 'none';
+                document.getElementById('main-content').style.display = 'block';
+                audio.play();
+                setInterval(createFallingElement, 300);
+            } else { alert("الباسورد غلط ❤️"); }
+        }
+
+        video.onplay = () => audio.pause();
+        video.onpause = () => audio.play();
+
+        function createFallingElement() {
+            const el = document.createElement('div');
+            el.className = 'falling-element';
+            el.innerHTML = ['💖', '✨', '⭐'][Math.floor(Math.random()*3)];
+            el.style.left = Math.random() * 100 + 'vw';
+            el.style.fontSize = '25px';
+            const duration = Math.random() * 3 + 3;
+            el.style.animationDuration = duration + 's';
+            document.body.appendChild(el);
+            setTimeout(() => el.remove(), duration * 1000);
+        }
+
+        // --- محرك النجوم (التجمع والتشكيل) ---
+        const canvas = document.getElementById('space-canvas');
+        const ctx = canvas.getContext('2d');
+        let particles = [];
+        let animationID;
+        let points = [];
+
+        function startMagic() {
+            document.getElementById('space-overlay').style.display = 'block';
+            resize();
+            initParticles();
+            // المرحلة الأولى: الفانوس
+            drawToBuffer("🏮", "160px serif");
+            setTimeout(() => {
+                // المرحلة الثانية: الكلمة
+                drawToBuffer("بحبك يا رحمه", "bold 60px Cairo");
+            }, 4000);
+            animate();
+        }
+
+        function stopMagic() {
+            document.getElementById('space-overlay').style.display = 'none';
+            cancelAnimationFrame(animationID);
+        }
+
+        function resize() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+
+        function drawToBuffer(text, font) {
+            ctx.clearRect(0,0,canvas.width, canvas.height);
+            ctx.fillStyle = "white";
+            ctx.font = font;
+            ctx.textAlign = "center";
+            ctx.fillText(text, canvas.width/2, canvas.height/2);
+            
+            const imageData = ctx.getImageData(0,0,canvas.width, canvas.height).data;
+            points = [];
+            for (let y = 0; y < canvas.height; y += 4) {
+                for (let x = 0; x < canvas.width; x += 4) {
+                    if (imageData[(y * canvas.width + x) * 4 + 3] > 128) {
+                        points.push({x, y});
+                    }
+                }
+            }
+        }
+
+        class Particle {
+            constructor() {
+                this.x = Math.random() * canvas.width;
+                this.y = Math.random() * canvas.height;
+                this.destX = this.x;
+                this.destY = this.y;
+                this.vx = (Math.random() - 0.5) * 2;
+                this.vy = (Math.random() - 0.5) * 2;
+                this.acc = 0.15;
+                this.friction = 0.88;
+                this.color = `hsl(${Math.random() * 60 + 280}, 100%, 80%)`;
+            }
+            update() {
+                let dx = this.destX - this.x;
+                let dy = this.destY - this.y;
+                this.vx += dx * this.acc;
+                this.vy += dy * this.acc;
+                this.vx *= this.friction;
+                this.vy *= this.friction;
+                this.x += this.vx;
+                this.y += this.vy;
+            }
+            draw() {
+                ctx.fillStyle = this.color;
+                ctx.fillRect(this.x, this.y, 2, 2);
+            }
+        }
+
+        function initParticles() {
+            particles = [];
+            for(let i=0; i<1500; i++) { // عدد النجوم
+                particles.push(new Particle());
+            }
+        }
+
+        function animate() {
+            ctx.fillStyle = 'rgba(5, 5, 5, 0.3)';
+            ctx.fillRect(0,0,canvas.width, canvas.height);
+            
+            for(let i=0; i < particles.length; i++) {
+                let p = particles[i];
+                let target = points[i % points.length];
+                if (target) {
+                    p.destX = target.x;
+                    p.destY = target.y;
+                }
+                p.update();
+                p.draw();
+            }
+            animationID = requestAnimationFrame(animate);
+        }
+        
+        window.addEventListener('resize', resize);
+    </script>
+</body>
+</html>
